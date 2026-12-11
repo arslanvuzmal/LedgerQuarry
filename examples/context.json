@@ -1,0 +1,117 @@
+{
+  "today": "2026-12-11",
+  "approval_limits": {
+    "EUR": "10000",
+    "HUF": "4000000"
+  },
+  "vat_rates": {
+    "HU": [
+      "27",
+      "18",
+      "5"
+    ],
+    "DE": [
+      "19",
+      "7"
+    ]
+  },
+  "tolerance": {
+    "price_pct": "2",
+    "quantity_abs": "0"
+  },
+  "vendors": [
+    {
+      "vendor_id": "V-1001",
+      "name": "Danube Office Supply Kft.",
+      "aliases": [
+        "Danube Office Supply"
+      ],
+      "tax_id": "12345678-2-41",
+      "iban": "HU42117730161111101800000000",
+      "email_domains": [
+        "danubeoffice.hu"
+      ],
+      "country": "HU",
+      "default_gl_account": "5210 Office supplies"
+    },
+    {
+      "vendor_id": "V-1002",
+      "name": "Rhein Cloud Hosting GmbH",
+      "tax_id": "DE123456789",
+      "iban": "DE89370400440532013000",
+      "email_domains": [
+        "rheincloud.de"
+      ],
+      "country": "DE"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-2026-0412",
+      "vendor_name": "Danube Office Supply Kft.",
+      "currency": "HUF",
+      "lines": [
+        {
+          "line_ref": "1",
+          "description": "A4 copy paper, 80g, box of 5 reams",
+          "quantity": "40",
+          "unit_price": "11500",
+          "sku": "PAP-A4-80"
+        },
+        {
+          "line_ref": "2",
+          "description": "Black toner cartridge HP 59A",
+          "quantity": "6",
+          "unit_price": "38900",
+          "sku": "TON-59A"
+        }
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "po_number": "PO-2026-0412",
+      "receipt_id": "GRN-8812",
+      "received_on": "2026-12-02",
+      "quantities": {
+        "1": "40",
+        "2": "4"
+      }
+    }
+  ],
+  "gl_rules": [
+    {
+      "keyword": "hosting",
+      "account": "5330 Cloud and hosting"
+    }
+  ],
+  "history": [
+    {
+      "vendor_name": "Rhein Cloud Hosting GmbH",
+      "invoice_number": "RCH-2026-0901",
+      "invoice_date": "2026-09-01",
+      "total": "1190.00",
+      "currency": "EUR",
+      "gl_account": "5330 Cloud and hosting",
+      "description": "Managed hosting September"
+    },
+    {
+      "vendor_name": "Rhein Cloud Hosting GmbH",
+      "invoice_number": "RCH-2026-1001",
+      "invoice_date": "2026-10-01",
+      "total": "1190.00",
+      "currency": "EUR",
+      "gl_account": "5330 Cloud and hosting",
+      "description": "Managed hosting October"
+    },
+    {
+      "vendor_name": "Rhein Cloud Hosting GmbH",
+      "invoice_number": "RCH-2026-1101",
+      "invoice_date": "2026-11-01",
+      "total": "1190.00",
+      "currency": "EUR",
+      "gl_account": "5330 Cloud and hosting",
+      "description": "Managed hosting November"
+    }
+  ]
+}

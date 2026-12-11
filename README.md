@@ -1,142 +1,208 @@
-# 🧾 OmniExtract: Enterprise AI Invoice Data Extractor
-
 <div align="center">
-  <img src="./assets/ui-screenshot.png" alt="OmniExtract Hero Banner"> 
+
+<img src="assets/ledgerquarry-hero.svg" alt="LedgerQuarry: capture, match, protect, code and pay every invoice" width="100%" />
+
+# LedgerQuarry
+
+### AI accounts payable: read every invoice, check it, and decide what gets paid
+
+[![CI](https://github.com/arslanvuzmal/LedgerQuarry/actions/workflows/ci.yml/badge.svg)](https://github.com/arslanvuzmal/LedgerQuarry/actions/workflows/ci.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-workflow-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![Claude](https://img.shields.io/badge/extraction-Claude%20Sonnet-CD7F32?style=flat-square&logo=anthropic&logoColor=white)
+[![MIT](https://img.shields.io/badge/license-MIT-0f172a?style=flat-square)](LICENSE)
+
 </div>
 
-<div align="center">
-  
-[![n8n v1.0+](https://img.shields.io/badge/n8n-v1.0%2B-FF6F61?style=for-the-badge&logo=n8n)](https://n8n.io)
-[![Claude 4.5 Sonnet](https://img.shields.io/badge/Model-Claude%204.5%20Sonnet-CD7F32?style=for-the-badge&logo=anthropic)](https://anthropic.com)
-[![Google Sheets](https://img.shields.io/badge/Sheets-Enterprise-34A853?style=for-the-badge&logo=google-sheets)](https://google.com/sheets)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+## The problem
 
-**Intelligent. Resilient. Fully Automated.**
+Finance teams still type invoices into spreadsheets, approve them by email, and find mistakes after the money has left. The expensive mistakes are always the same:
 
-</div>
+- **Paying twice.** The same invoice arrives again as `INV-0101` instead of `INV-101`, or is re-sent a week later.
+- **Paying a fraudster.** A real-looking invoice from a real supplier, but with *new bank details*. This is the most common business-email-compromise scam.
+- **Paying for what never arrived.** You were billed for 6 units at a higher price, but only 4 were delivered at the agreed price.
+- **Paying late, or too early.** Late fees on one invoice, while a 2 % early-payment discount on another quietly expires.
 
-An enterprise-grade, fault-tolerant document processing and auditing system built in **n8n**. OmniExtract automates the ingestion, extraction, deterministic auditing, compliance classification, duplicate prevention, and archiving of complex invoice files at scale.
+## What LedgerQuarry does
 
----
+| Before | With LedgerQuarry |
+|---|---|
+| Someone retypes each invoice | Claude reads PDFs, scans and photos into structured data |
+| "Looks fine" approval by email | 25+ automatic controls, each with a plain-English reason |
+| Duplicates spotted after payment | Exact, reformatted and one-digit-off duplicates blocked before payment |
+| Bank-detail changes go unnoticed | Payment held when the IBAN differs from the vendor master |
+| Price and quantity checked by eye | Invoice matched line by line to the purchase order and goods receipt |
+| Accountant picks the GL account | Account suggested from rules, vendor defaults and coding history |
+| Payment day is guesswork | A payment run that pays nothing late and takes the most valuable discounts first |
 
-## 📚 Documentation & Guides
+Every invoice ends with one of three decisions: **AUTO_APPROVE**, **REVIEW** or **BLOCK**, together with the reasons. A real result from [`examples/`](examples):
 
-Whether you are a developer deploying the system or an operator maintaining it, everything you need is documented:
-
-* 🚀 **[Zero-to-Hero Installation Guide](docs/INSTALLATION.md)** - Step-by-step GCP setup and n8n Docker deployment.
-* 🛡️ **[Enterprise Security Audit](docs/ENTERPRISE_AUDIT.md)** - Learn how this architecture scales securely.
-* 🛠️ **[Day 2 Maintenance Protocol](docs/MAINTENANCE.md)** - Monitoring, backup, and safe update strategies.
-
----
-
-## 🌟 Key Capabilities
-
-* ✅ **Multimodal Ingestion:** Dynamically processes clean text-based PDFs, scanned image-based PDFs, and direct JPEGs/PNGs.
-* ✅ **Claude 3.5 Sonnet Engine:** Extracts complex nested tables and metadata with custom multimodal prompting and 3-retry exponential backoff protection.
-* ✅ **Deterministic Auditing:** Performs strict mathematical assertion checks on line items vs. subtotals.
-* ✅ **Compliance Triage:** Classifies invoices dynamically into `AUTO_APPROVED` 🟢, `REVIEW_RECOMMENDED` 🟡, and `REVIEW_REQUIRED` 🔴.
-* ✅ **Zero-Duplicate Architecture:** Auto-diverts duplicate submittals to quarantine folders while keeping the master Google Sheet pristine.
-* ✅ **Dead-Letter Telemetry:** Logs granular processing durations and Claude token usage to dedicated audit tracking sheets.
-
----
-
-## 📊 Enterprise Pipeline Architecture
-
-The following diagram illustrates the 5 distinct operational layers within the n8n pipeline.
-
-```mermaid
-flowchart TD
-    %% Styling definitions
-    classDef layerTrigger fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#000;
-    classDef layerIngest fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#000;
-    classDef layerAI fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#000;
-    classDef layerAudit fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#000;
-    classDef layerOutput fill:#ffe4e6,stroke:#e11d48,stroke-width:2px,color:#000;
-
-    %% 1. TRIGGER LAYER
-    subgraph Trigger_Layer [1. Trigger Layer]
-        A[Gmail Attachment Trigger]
-        B[Google Drive File Trigger]
-    end
-    class Trigger_Layer,A,B layerTrigger;
-
-    %% 2. INGESTION LAYER
-    subgraph Ingestion_Layer [2. Ingestion & Routing Layer]
-        C[Detect File Type]
-        D{Format Switch}
-        E[Extract PDF Text]
-        F{Length > 50 chars?}
-        G[Convert PDF to JPEG]
-        H[Binary to Base64]
-    end
-    class Ingestion_Layer,C,D,E,F,G,H layerIngest;
-
-    %% 3. AI PROCESSING LAYER
-    subgraph AI_Layer [3. AI Processing Layer]
-        I[Prepare Claude Payload & Truncate]
-        J[Claude 3.5 Sonnet Vision API]
-        K[Parse JSON Response]
-    end
-    class AI_Layer,I,J,K layerAI;
-
-    %% 4. VALIDATION & COMPLIANCE LAYER
-    subgraph Validation_Layer [4. Validation Layer]
-        L[Validate Math & Line Items]
-        M[Validate Required Fields & Credit Notes]
-        N[Determine Status Color Code]
-        O{Is Duplicate?}
-    end
-    class Validation_Layer,L,M,N,O layerAudit;
-
-    %% 5. OUTPUT & FILE ARCHIVING LAYER
-    subgraph Output_Layer [5. Output & Archiving Layer]
-        P[Google Sheets Append]
-        Q{Status Check}
-        R[Send Slack/Email Alert]
-        S[Archive Processed File]
-        T[Append to Audit_Log / Error_Log]
-        U[Quarantine Duplicate File]
-    end
-    class Output_Layer,P,Q,R,S,T,U layerOutput;
-
-    %% Routing logic
-    A & B --> C --> D
-    
-    D -- "PDF" --> E --> F
-    F -- "Text Heavy" --> I
-    F -- "Scanned" --> G --> H --> I
-    D -- "Image" --> H
-    
-    I --> J --> K
-    
-    K --> L --> M --> N --> O
-    
-    O -- "NO" --> P
-    O -- "YES" --> U
-    
-    P --> Q
-    Q -- "Review Needed" --> R
-    
-    P --> S --> T
+```json
+{
+  "decision": "BLOCK",
+  "risk_score": 65,
+  "reasons": [
+    "Invoice asks for payment to GB82WEST12345698765432; vendor master holds a different account. Verify by phone using a number you already have, not one on the invoice.",
+    "Sent from 'rheincloud-billing.com', vendor normally uses rheincloud.de"
+  ],
+  "gl_suggestion": { "account": "5330 Cloud and hosting", "confidence": 95 },
+  "due_date": "2026-12-15"
+}
 ```
 
+## How it works
+
+```mermaid
+flowchart LR
+    A[Gmail / Google Drive] --> B[n8n: detect file, OCR or vision]
+    B --> C[Claude: structured invoice JSON]
+    C --> D[LedgerQuarry control engine]
+    D --> E{Decision}
+    E -->|AUTO_APPROVE| F[Ledger sheet + archive]
+    E -->|REVIEW| G[Reviewer notified with reasons]
+    E -->|BLOCK| H[Payment held + alert]
+    F --> I[Weekly payment-run plan]
+```
+
+1. **Capture.** The n8n workflow watches an inbox and a Drive folder, reads text PDFs directly and sends scanned ones to Claude's vision model.
+2. **Check.** The control engine compares the invoice with your vendor master, purchase orders, goods receipts and payment history.
+3. **Decide and pay.** Clean invoices flow straight to the ledger; the rest go to a person with the exact reason. Approved invoices feed a cash-aware payment-run plan.
+
+## What it saves you: work it out with your own numbers
+
+| Your input | Example |
+|---|---|
+| Invoices per month | 400 |
+| Minutes of manual entry and checking per invoice | 6 |
+| Manual hours per month today | 400 × 6 ÷ 60 = **40 hours** |
+| Hours left for a person: only the invoices routed to REVIEW or BLOCK | your exception rate × 40 hours |
+| Early-payment discounts offered (e.g. 2/10 net 30) on monthly spend of €50,000 | up to **€1,000 a month** if all are taken |
+
+A 2/10 net 30 discount is worth about **37 % a year**. The payment-run planner calculates this for every invoice and ranks discounts by that return.
+
+## The controls
+
+<details>
+<summary><strong>Full list of controls (click to expand)</strong></summary>
+
+| Area | Control | Outcome |
+|---|---|---|
+| Document | Line quantity × price = line total | REVIEW |
+| Document | Lines sum to subtotal; subtotal + tax − discount = total | BLOCK |
+| Document | Invoice number, total, vendor, date and currency present | BLOCK / REVIEW |
+| Document | Future-dated, stale (> 1 year) or due-before-issue dates | REVIEW |
+| Document | Low extraction confidence on critical fields | REVIEW |
+| Document | Credit notes (negative totals) | REVIEW |
+| Duplicates | Exact invoice number already paid | BLOCK |
+| Duplicates | Same number reformatted (`INV-0101` = `101`) | BLOCK |
+| Duplicates | Same amount, same week, number one character off | BLOCK |
+| Duplicates | Same vendor and amount within 14 days | REVIEW |
+| Fraud | Bank details differ from the vendor master | BLOCK |
+| Fraud | IBAN fails the ISO 13616 mod-97 checksum | BLOCK |
+| Fraud | Sender domain is not the vendor's usual domain | REVIEW |
+| Fraud | Vendor unknown or not approved | REVIEW / BLOCK |
+| Fraud | Amount is an outlier for this vendor (robust z-score) | REVIEW |
+| Fraud | Invoices split to stay under the approval limit | REVIEW |
+| Fraud | Round amounts, weekend or holiday dates | recorded |
+| Matching | Line not on the purchase order | BLOCK |
+| Matching | Unit price above PO price beyond tolerance | BLOCK |
+| Matching | Quantity above ordered or above received (3-way) | BLOCK |
+| Matching | Invoice currency differs from PO; PO value exceeded | BLOCK |
+| Tax | EU VAT ID format (all member states + Hungarian adószám) | REVIEW |
+| Tax | VAT amount vs line rates, or vs your configured country rates | REVIEW |
+| Tax | VAT charged on an intra-EU B2B supply (reverse charge expected) | REVIEW |
+| Policy | Total at or above the approval limit for its currency | REVIEW |
+
+</details>
+
 ---
 
-## 📸 Visual Demo Assets (Strategy)
+## For engineers
 
-To make this repository visually compelling for stakeholders, place the following screenshots in the `/assets/` directory (these are currently placeholders to be updated by the developer):
+<details>
+<summary><strong>Architecture, API and setup</strong></summary>
 
-1. **`assets/01-n8n-canvas.png` (The Brain):** A wide, zoomed-out shot of the beautiful 26-node n8n canvas demonstrating the scale and visual branching of the logic.
-2. **`assets/02-google-sheets-dashboard.png` (The Output):** A close-up of the `Sheet1` ledger. Showcase the conditional formatting—rows glowing Green (Auto-Approved) alongside Red (Review Required) rows to prove the triage works.
-3. **`assets/03-claude-multimodal.png` (The Intelligence):** A split-screen shot. On the left, a blurry/scanned PDF invoice. On the right, the perfectly structured JSON output generated by Claude 3.5 Sonnet.
-4. **`assets/04-duplicate-quarantine.png` (The Safety Net):** An email screenshot of the high-priority "Duplicate Alert" showing that the system successfully caught and blocked a double-submittal.
+### Repository layout
 
-> **Note to Junior Dev:** Take these 4 screenshots on your local deployment and update the image tags below!
+```
+ledgerquarry/          control engine (pure Python, no runtime dependencies)
+  extraction.py        model output -> typed Invoice; strict money/date parsing
+  validation.py        arithmetic, required fields, dates, confidence
+  duplicates.py        exact / normalised / near-number duplicate detection
+  risk.py              vendor master, IBAN, sender domain, anomalies, split invoices
+  matching.py          2-way and 3-way matching with tolerances
+  tax.py               VAT ID formats, VAT arithmetic, cross-border treatment
+  coding.py            GL account suggestions with reasons
+  payments.py          terms parsing, due dates, discounts, ageing, payment runs
+  engine.py            runs everything, returns one explainable Decision
+  cli.py / api.py      command line and FastAPI service
+workflows/workflow.json  n8n capture workflow (Gmail + Drive -> Claude -> Sheets)
+examples/              vendor master, PO, receipts, history and four sample invoices
+tests/                 92 tests
+```
 
-### Platform Previews
-![n8n Canvas](assets/01-n8n-canvas.png)
+### Design choices
+
+- **The model reads; code decides.** Claude only turns documents into data. Every approval decision is deterministic code that can be tested and audited.
+- **No silent guesses.** `1,234` and `03/04/2026` mean different things in different countries, so they are rejected and flagged instead of guessed.
+- **Money is `Decimal`.** No floating-point totals.
+- **Explainable.** Every finding has a stable `code`, a `severity`, the `field` it concerns and a human-readable message.
+- **Rates are configuration.** VAT rates and approval limits come from your context file, because they change.
+
+### Quick start
+
+```bash
+pip install -e ".[dev]"
+pytest
+
+# evaluate the sample invoices against the sample vendor master, POs and history
+ledgerquarry evaluate examples/invoices --context examples/context.json --format csv
+
+# plan this week's payments with EUR 9,000 available, next run on 18 December
+ledgerquarry payment-run examples/payables.json --cash 9000 --base-currency EUR \
+  --date 2026-12-11 --next-run 2026-12-18
+```
+
+### HTTP API
+
+```bash
+pip install -e ".[api]"
+LEDGERQUARRY_API_TOKEN=change-me uvicorn ledgerquarry.api:app
+```
+
+| Method | Path | Body |
+|---|---|---|
+| `GET` | `/health` | — |
+| `POST` | `/v1/invoices/evaluate` | `{"invoice": <extraction JSON>, "context": <context JSON>, "sender_email": "..."}` |
+| `POST` | `/v1/payment-runs` | `{"payables": [...], "cash_available": "9000", "base_currency": "EUR", "run_date": "...", "next_run_date": "...", "fx": {...}}` |
+
+To use the engine from n8n, add an **HTTP Request** node after *Parse Claude Response* that posts `extracted_json` to `/v1/invoices/evaluate`, then route on `decision`. See [docs/N8N_INTEGRATION.md](docs/N8N_INTEGRATION.md).
+
+### Context file
+
+[`examples/context.json`](examples/context.json) shows every supported section: `vendors`, `purchase_orders`, `receipts`, `history`, `gl_rules`, `vat_rates`, `approval_limits`, `tolerance` and `holidays`. Every section is optional; controls that need missing data are skipped.
+
+### Limits
+
+- VAT ID validation checks the format, not registration. Use the EU VIES service to confirm a number is live.
+- The IBAN check proves the number is well formed, not that the account belongs to the vendor. That is why a changed IBAN is blocked for a call-back check.
+- Sample VAT rates in `examples/` are illustrative; configure the rates that apply to you.
+
+### Further docs
+
+- [Installation of the n8n workflow](docs/INSTALLATION.md)
+- [n8n integration with the control engine](docs/N8N_INTEGRATION.md)
+- [Security hardening checklist](docs/ENTERPRISE_AUDIT.md)
+- [Maintenance](docs/MAINTENANCE.md)
+
+</details>
 
 ---
 
-## 📜 License
-Licensed under the [MIT License](LICENSE).
+<div align="center">
+
+**Want LedgerQuarry connected to your inbox, ERP and approval process?**
+
+[Work with me → arslanvuzmallone.com](https://arslanvuzmallone.com)
+
+</div>

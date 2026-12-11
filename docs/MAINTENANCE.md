@@ -13,7 +13,7 @@ To ensure the pipeline is running optimally without logging into the n8n server,
 As your vendors change or new invoice formats arise, you may wish to tweak the system prompt or upgrade the Claude model. 
 
 - **Do Not Edit Production Directly:** Never modify the active workflow while it is toggled **Active**.
-- **Model Upgrades:** Inside the `Prepare Claude Multimodal Payload` node, locate the `model:` parameter (currently `claude-3-5-sonnet-20241022`). When Anthropic releases a new version, update this string. Always test with 3-5 sample invoices before re-activating the workflow.
+- **Model Upgrades:** Inside the `Prepare Claude Multimodal Payload` node, locate the `model:` parameter (currently `claude-sonnet-5-5`). When Anthropic releases a new version, update this string. Always test with 3-5 sample invoices before re-activating the workflow.
 - **Prompt Adjustments:** The `systemPrompt` variable dictates extraction behavior. If you need to add a new field (e.g., `PO_Number`), you must add it to the JSON template in the prompt, AND add the corresponding column mapping in the `Google Sheets Append Row` node.
 
 ## 3. Backup Strategy

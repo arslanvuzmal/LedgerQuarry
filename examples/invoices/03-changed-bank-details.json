@@ -1,0 +1,86 @@
+{
+  "invoice_number": {
+    "value": "RCH-2026-1201",
+    "confidence": 96
+  },
+  "invoice_date": {
+    "value": "2026-12-01",
+    "confidence": 96
+  },
+  "due_date": {
+    "value": "2026-12-15",
+    "confidence": 96
+  },
+  "vendor": {
+    "name": {
+      "value": "Rhein Cloud Hosting GmbH",
+      "confidence": 96
+    },
+    "email": {
+      "value": "accounts@rheincloud-billing.com",
+      "confidence": 96
+    },
+    "tax_id": {
+      "value": "DE123456789",
+      "confidence": 96
+    },
+    "iban": {
+      "value": "GB82 WEST 1234 5698 7654 32",
+      "confidence": 96
+    },
+    "country": {
+      "value": "DE",
+      "confidence": 96
+    }
+  },
+  "client": {
+    "name": {
+      "value": "Example Client Zrt.",
+      "confidence": 96
+    },
+    "country": {
+      "value": "HU",
+      "confidence": 96
+    }
+  },
+  "line_items": [
+    {
+      "description": {
+        "value": "Managed hosting December",
+        "confidence": 96
+      },
+      "quantity": {
+        "value": 1,
+        "confidence": 96
+      },
+      "unit_price": {
+        "value": 1190,
+        "confidence": 96
+      },
+      "line_total": {
+        "value": 1190,
+        "confidence": 96
+      }
+    }
+  ],
+  "currency": {
+    "value": "EUR",
+    "confidence": 96
+  },
+  "subtotal": {
+    "value": 1190,
+    "confidence": 96
+  },
+  "tax_amount": {
+    "value": 0,
+    "confidence": 96
+  },
+  "total": {
+    "value": 1190,
+    "confidence": 96
+  },
+  "payment_terms": {
+    "value": "Net 14",
+    "confidence": 96
+  }
+}
