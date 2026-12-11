@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="LedgerQuarry: every invoice checked before it is paid">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#13233d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <g font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="72" y="128" fill="#e8eef9" font-size="64" font-weight="700">LedgerQuarry</text>
+    <text x="72" y="180" fill="#9fb3d1" font-size="28">Every invoice checked before it is paid.</text>
+    <g font-size="20" font-weight="600">
+      <g transform="translate(72,250)">
+        <rect width="150" height="56" rx="10" fill="#1c3156" stroke="#3b5b8f"/>
+        <text x="75" y="35" fill="#e8eef9" text-anchor="middle">Capture</text>
+      </g>
+      <text x="236" y="285" fill="#5f7aa3" font-size="26">→</text>
+      <g transform="translate(270,250)">
+        <rect width="150" height="56" rx="10" fill="#1c3156" stroke="#3b5b8f"/>
+        <text x="75" y="35" fill="#e8eef9" text-anchor="middle">Match</text>
+      </g>
+      <text x="434" y="285" fill="#5f7aa3" font-size="26">→</text>
+      <g transform="translate(468,250)">
+        <rect width="150" height="56" rx="10" fill="#1c3156" stroke="#3b5b8f"/>
+        <text x="75" y="35" fill="#e8eef9" text-anchor="middle">Protect</text>
+      </g>
+      <text x="632" y="285" fill="#5f7aa3" font-size="26">→</text>
+      <g transform="translate(666,250)">
+        <rect width="150" height="56" rx="10" fill="#1c3156" stroke="#3b5b8f"/>
+        <text x="75" y="35" fill="#e8eef9" text-anchor="middle">Code</text>
+      </g>
+      <text x="830" y="285" fill="#5f7aa3" font-size="26">→</text>
+      <g transform="translate(864,250)">
+        <rect width="150" height="56" rx="10" fill="#14532d" stroke="#22c55e"/>
+        <text x="75" y="35" fill="#dcfce7" text-anchor="middle">Pay</text>
+      </g>
+    </g>
+    <text x="72" y="356" fill="#6f86a8" font-size="18">3-way matching · duplicate and fraud controls · VAT checks · GL coding · payment-run planning</text>
+  </g>
+</svg>

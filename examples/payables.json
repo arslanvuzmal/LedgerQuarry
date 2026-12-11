@@ -1,0 +1,40 @@
+{
+  "fx": {
+    "HUF": "0.00255",
+    "USD": "0.92"
+  },
+  "payables": [
+    {
+      "invoice_id": "DOS-2026-1187",
+      "vendor": "Danube Office Supply Kft.",
+      "amount": "584200",
+      "currency": "HUF",
+      "invoice_date": "2026-12-03",
+      "terms": "2/10 Net 30"
+    },
+    {
+      "invoice_id": "RCH-2026-1201",
+      "vendor": "Rhein Cloud Hosting GmbH",
+      "amount": "1190",
+      "currency": "EUR",
+      "invoice_date": "2026-12-01",
+      "terms": "Net 14"
+    },
+    {
+      "invoice_id": "LIC-7781",
+      "vendor": "Atlas Software Inc.",
+      "amount": "4800",
+      "currency": "USD",
+      "invoice_date": "2026-11-02",
+      "terms": "Net 30"
+    },
+    {
+      "invoice_id": "FAC-1203",
+      "vendor": "Facility Partners Kft.",
+      "amount": "1250000",
+      "currency": "HUF",
+      "invoice_date": "2026-12-08",
+      "terms": "Net 30"
+    }
+  ]
+}
